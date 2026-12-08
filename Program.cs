@@ -48,3 +48,35 @@ db.Students.Remove(khaled);
 
 db.SaveChanges();
 Console.WriteLine("Update and delete done.");
+
+Console.WriteLine("\n--- 9. Instructors and their courses ---");
+foreach (var i in db.Instructors.Include(i => i.Courses))
+{
+    Console.WriteLine(i.Name);
+    foreach (var c in i.Courses)
+        Console.WriteLine($"  - {c.Title}");
+}
+
+Console.WriteLine("\n--- 10. Students and their enrollments ---");
+foreach (var s in db.Students.Include(s => s.Enrollments).ThenInclude(e => e.Course))
+{
+    Console.WriteLine(s.Name);
+    foreach (var e in s.Enrollments)
+        Console.WriteLine($"  - {e.Course.Title} ({e.EnrollmentDate:yyyy-MM-dd})");
+}
+
+Console.WriteLine("\n--- 11. Courses over 200 ---");
+foreach (var c in db.Courses.Where(c => c.Price > 200))
+    Console.WriteLine($"{c.Title}: {c.Price}");
+
+Console.WriteLine("\n--- 12. Courses ordered by hours ---");
+foreach (var c in db.Courses.OrderBy(c => c.Hours))
+    Console.WriteLine($"{c.Title}: {c.Hours} hours");
+
+Console.WriteLine("\n--- 13. Students under 25 ---");
+foreach (var name in db.Students.Where(s => s.Age < 25).OrderBy(s => s.Name).Select(s => s.Name))
+    Console.WriteLine(name);
+
+Console.WriteLine("\n--- 14. Sara's courses ---");
+foreach (var title in db.Courses.Where(c => c.Instructor.Name == "Sara").Select(c => c.Title))
+    Console.WriteLine(title);
