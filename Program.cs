@@ -33,3 +33,18 @@ db.AddRange(
 
 db.SaveChanges();
 Console.WriteLine("Data added successfully.");
+
+// 5. Increase a course price by 20%
+sql.Price *= 1.20m;
+
+// 6. Set a grade (key order: StudentId, CourseId)
+db.Enrollments.Find(omar.Id, csharp.Id)!.Grade = 90;
+
+// 7. Unenroll a student (student and course stay)
+db.Enrollments.Remove(db.Enrollments.Find(omar.Id, react.Id)!);
+
+// 8. Delete a student (enrollments are deleted by cascade)
+db.Students.Remove(khaled);
+
+db.SaveChanges();
+Console.WriteLine("Update and delete done.");
